@@ -425,3 +425,7 @@ body.modal-open { overflow: hidden; }
   .bbraun-logo-panel { max-width:320px; }
   .bbraun-copy .bbraun-focus { padding-left:16px; }
 }
+
+/* Keep the same spacing when sponsor cards are reordered. */
+.partners-section > h2 + .bbraun-card { margin-top:44px; }
+.bbraun-card + .akus-card { margin-top:22px; }
