@@ -409,3 +409,19 @@ body.modal-open { overflow: hidden; }
   .supporters-more { margin-left:0; }
 }
 @media (max-width:380px) { .icr-principles { grid-template-columns:1fr; } }
+
+/* B. Braun sponsor: original supplied artwork on a white logo panel. */
+.supporter-bbraun { padding:5px 10px; }
+.supporter-bbraun img { width:150px; }
+.bbraun-card { display:grid; grid-template-columns:.85fr 1.15fr; gap:44px; padding:44px; margin-top:22px; border:1px solid var(--line); border-radius:var(--radius); background:rgba(255,255,255,.025); scroll-margin-top:100px; }
+.bbraun-card .partner-label { color:var(--muted); }
+.bbraun-logo-panel { background:#fff; border-radius:12px; padding:16px; max-width:360px; }
+.bbraun-logo-panel img { display:block; width:100%; height:auto; }
+.bbraun-card h3 { margin:24px 0 0; font-size:25px; line-height:1.2; color:var(--gold-light); }
+.bbraun-copy p { margin:0; color:#c4cedb; line-height:1.75; }
+.bbraun-copy .bbraun-focus { margin-top:24px; padding-left:22px; border-left:3px solid #65ad88; }
+@media (max-width:740px) {
+  .bbraun-card { grid-template-columns:1fr; padding:26px; gap:24px; }
+  .bbraun-logo-panel { max-width:320px; }
+  .bbraun-copy .bbraun-focus { padding-left:16px; }
+}
