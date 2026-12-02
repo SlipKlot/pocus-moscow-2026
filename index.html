@@ -27,7 +27,7 @@
     "eventStatus": "https://schema.org/EventScheduled",
     "location": {"@type": "Place", "name": "Клиника Фомина на Мичуринском проспекте", "address": {"@type": "PostalAddress", "streetAddress": "Мичуринский проспект, д. 15А", "addressLocality": "Москва", "addressCountry": "RU"}},
     "maximumPhysicalAttendeeCapacity": 125,
-    "offers": [{"@type": "Offer", "name": "Очное участие", "price": "1000", "priceCurrency": "RUB", "url": "https://pocusmoscow.events/#ticket"}, {"@type": "Offer", "name": "Онлайн-доступ", "price": "500", "priceCurrency": "RUB", "url": "https://pocusmoscow.events/#online-ticket"}]
+    "offers": [{"@type": "Offer", "name": "Очное участие", "availability": "https://schema.org/SoldOut", "price": "1000", "priceCurrency": "RUB", "url": "https://pocusmoscow.events/#ticket"}, {"@type": "Offer", "name": "Онлайн-доступ", "price": "500", "priceCurrency": "RUB", "url": "https://pocusmoscow.events/#online-ticket"}]
   }
   </script>
 </head>
@@ -53,10 +53,10 @@
         <a href="#about">О конференции</a>
         <a href="#program">Программа</a>
         <a href="#venue">Площадка</a>
-        <a href="#ticket">Билет</a>
+        <a href="#online-ticket">Онлайн-доступ</a>
         <a href="#partners">Партнёры</a>
         <a href="#contacts">Контакты</a>
-        <button class="nav-cta js-open-ticket" type="button">Купить билет</button>
+        <button class="nav-cta js-open-ticket" data-ticket-type="online" type="button">Онлайн — 500 ₽</button>
       </nav>
     </div>
   </header>
@@ -77,11 +77,10 @@
         </div>
 
         <div class="hero-actions">
-          <button class="button button-primary js-open-ticket" type="button">Очно — 1 000 ₽ <span>↗</span></button>
-          <button class="button button-ghost js-open-ticket" data-ticket-type="online" type="button">Онлайн — 500 ₽ <span>↗</span></button>
+          <button class="button button-primary js-open-ticket" data-ticket-type="online" type="button">Онлайн — 500 ₽ <span>↗</span></button>
           <a class="button button-ghost" href="#program">Смотреть программу</a>
         </div>
-        <p class="micro-note">Оформление и оплата заказа — на shoulderacademy.ru.</p>
+        <p class="micro-note">Регистрация на очное участие закрыта. Присоединяйтесь онлайн за 500 ₽.</p>
       </div>
 
       <div class="hero-art reveal" aria-label="Пригласительный билет конференции">
@@ -284,8 +283,8 @@
     <section class="section ticket-section" id="ticket">
       <div class="shell ticket-grid">
         <div class="ticket-price reveal">
-          <p>Очное участие · 125 мест</p>
-          <strong>1 000 <small>₽</small></strong>
+          <p>Очное участие · регистрация закрыта</p>
+          <strong>125 <small>участников</small></strong>
           <span>11 декабря 2026 · 09:00–18:00 МСК · Москва</span>
         </div>
         <div class="ticket-details reveal">
@@ -297,7 +296,8 @@
             <li>Кофе-брейки и профессиональное общение</li>
             <li>Именной электронный билет с QR-кодом</li>
           </ul>
-          <button class="button button-primary button-wide js-open-ticket" type="button">Купить билет — 1 000 ₽ <span>↗</span></button>
+          <p><strong>Регистрация на очное участие закрыта.</strong> До встречи 11 декабря!</p>
+          <a class="button button-ghost button-wide" href="#online-ticket">Присоединиться онлайн — 500 ₽ <span>↗</span></a>
           <p class="micro-note">Продавец и исполнитель — ИП Андреев Юрий Васильевич. Оформление и оплата заказа — на shoulderacademy.ru.</p>
         </div>
       </div>
@@ -315,9 +315,9 @@
           <ul>
             <li>Онлайн-доступ к конференции 11 декабря</li>
             <li>Участие дистанционно, без посещения площадки</li>
-            <li>Кадавер-курс 12–13 декабря оплачивается отдельно</li>
+            <li>Кадавер-курс 12–13 декабря не входит в онлайн-доступ</li>
           </ul>
-          <p>Платформа и порядок подключения будут опубликованы до открытия продаж онлайн-доступа.</p>
+          <p>Информация о платформе и порядке подключения появится здесь до начала конференции.</p>
           <button class="button button-primary button-wide js-open-ticket" data-ticket-type="online" type="button">Онлайн-доступ — 500 ₽ <span>↗</span></button>
           <p class="micro-note">Продавец и исполнитель — ИП Андреев Юрий Васильевич. Перед оплатой необходимо принять условия публичной оферты.</p>
         </div>
@@ -375,9 +375,10 @@
       <div class="shell faq-grid">
         <div class="reveal"><div class="section-kicker"><span>06</span><p>Вопросы</p></div><h2>Перед<br><em>участием</em></h2></div>
         <div class="faq reveal">
+          <details><summary>Можно зарегистрироваться на очное участие?<i>+</i></summary><p>Регистрация на очное участие закрыта. Вы можете присоединиться <a class="inline-link" href="#online-ticket">онлайн за 500 ₽</a>.</p></details>
           <details><summary>Билет включает курс 12–13 декабря?<i>+</i></summary><p>Нет. Очный билет за 1 000 ₽ и онлайн-доступ за 500 ₽ относятся только к конференции 11 декабря. <strong>Группа набрана.</strong> До встречи 12–13 декабря! <a class="inline-link" href="https://novonexus.ru/dissection/92158/" target="_blank" rel="noopener noreferrer">Посмотреть программу курса на сайте NovoNexus</a>.</p></details>
           <details><summary>Во сколько начинается конференция?<i>+</i></summary><p>Конференция проходит 11 декабря 2026 года с 09:00 до 18:00 по московскому времени. Время начала регистрации очных участников будет объявлено дополнительно.</p></details>
-          <details><summary>Можно участвовать онлайн?<i>+</i></summary><p>Да, стоимость онлайн-доступа — 500 ₽. Он не включает посещение площадки. Платформа и порядок подключения будут опубликованы до открытия продаж онлайн-доступа.</p></details>
+          <details><summary>Можно участвовать онлайн?<i>+</i></summary><p>Да, стоимость онлайн-доступа — 500 ₽. Он не включает посещение площадки. Информация о платформе и порядке подключения появится здесь до начала конференции.</p></details>
           <details><summary>Как я получу билет?<i>+</i></summary><p>После подключения оплаты участник получит чек продавца и отдельный именной электронный билет с уникальным номером и QR-кодом.</p></details>
           <details><summary>Какая версия программы опубликована?<i>+</i></summary><p>На сайте размещена рабочая программа от 4 октября 2026 года с расписанием, темами и именами спикеров. Темы и время отдельных выступлений могут уточняться.</p></details>
         </div>
@@ -400,7 +401,7 @@
     <div class="shell footer-grid">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><img src="assets/pocus-mark.svg" alt=""></span><span class="brand-wordmark"><strong>POCUS<span>.</span>MOSCOW</strong></span></a>
       <div><p>Регионарная анестезия 2026</p><span>11 декабря · Клиника Фомина, Мичуринский пр-т, д. 15А</span></div>
-      <div class="footer-links"><a href="#program">Программа</a><a href="#ticket">Билет</a><a href="#partners">Партнёры</a>
+      <div class="footer-links"><a href="#program">Программа</a><a href="#online-ticket">Онлайн-доступ</a><a href="#partners">Партнёры</a>
         <a href="#contacts">Контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Персональные данные</a><a href="cookies.html">Cookie</a></div>
       <div class="footer-legal">
         <strong>Индивидуальный предприниматель Андреев Юрий Васильевич</strong>
@@ -417,8 +418,8 @@
     <div class="modal-card" tabindex="-1">
       <button class="modal-close js-close-modal" type="button" aria-label="Закрыть">×</button>
       <p class="eyebrow"><span></span> Регистрация</p>
-      <h2 id="modal-title">Участие в конференции</h2>
-      <p data-modal-copy>Очное участие — 1 000 ₽. 11 декабря, 09:00–18:00 МСК.</p>
+      <h2 id="modal-title">Онлайн-доступ</h2>
+      <p data-modal-copy>Онлайн-доступ — 500 ₽. 11 декабря, 09:00–18:00 МСК.</p>
       <form class="purchase-consent" data-purchase-form>
         <label class="consent-check">
           <input type="checkbox" data-offer-consent required>
@@ -431,7 +432,7 @@
     </div>
   </div>
 
-  <script src="payment-config.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="payment-config.js?v=online-only-20261202" defer></script>
+  <script src="script.js?v=online-only-20261202" defer></script>
 </body>
 </html>
