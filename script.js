@@ -10,14 +10,14 @@
   const paymentButton = modal?.querySelector('[data-payment-button]');
   const paymentStatus = modal?.querySelector('[data-payment-status]');
   const modalTitle = modal?.querySelector('#modal-title');
-  let activeTicketType = 'onsite';
+  let activeTicketType = 'online';
   const tickets = {
     onsite: { price: '1 000 ₽', copy: 'Очное участие — 1 000 ₽. 11 декабря, 09:00–18:00 МСК. Клиника Фомина, Москва, Мичуринский проспект, д. 15А. Вместимость — 125 участников.' },
-    online: { price: '500 ₽', copy: 'Онлайн-доступ — 500 ₽. 11 декабря, 09:00–18:00 МСК. Посещение площадки и кадавер-курс не включены. Платформа и порядок подключения будут опубликованы до открытия продаж.' }
+    online: { price: '500 ₽', copy: 'Онлайн-доступ — 500 ₽. 11 декабря, 09:00–18:00 МСК. Посещение площадки и кадавер-курс не включены. Информация о платформе и порядке подключения появится на сайте до начала конференции.' }
   };
   const paymentUrl = () => {
     const value = window.POCUS_PAYMENTS?.[activeTicketType];
-    if (!value) return null;
+    if (activeTicketType !== 'online' || !value) return null;
     try {
       const url = new URL(value);
       const expectedOrder = activeTicketType === 'online' ? '#order:Онлайн участие=500' : '#order:Очное участие=1000';
@@ -51,7 +51,7 @@
   const openModal = (type) => {
     if (!modal) return;
     lastFocused = document.activeElement;
-    activeTicketType = type === 'online' ? 'online' : 'onsite';
+    activeTicketType = 'online';
     if (offerConsent) offerConsent.checked = false;
     if (paymentButton) paymentButton.disabled = true;
     updateTicket();
@@ -68,7 +68,7 @@
   };
 
   document.querySelectorAll('.js-open-ticket').forEach((button) => button.addEventListener('click', () => {
-    openModal(button.dataset.ticketType || 'onsite');
+    openModal(button.dataset.ticketType || 'online');
   }));
 
   offerConsent?.addEventListener('change', updateTicket);
