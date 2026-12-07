@@ -453,3 +453,15 @@ body.modal-open { overflow: hidden; }
 .sonoscape-card h3 { margin-top:24px; }
 .sonoscape-card .icr-copy { align-self:center; }
 .sonoscape-card .bbraun-logo-panel { max-width:360px; }
+
+/* Independent, keyboard-accessible company disclosures. */
+.strategic-partners-grid { align-items:start; }
+.partner-details { border-top:1px solid var(--line); }
+.partner-details > summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:52px; padding:16px 0; color:var(--gold-light); font-size:15px; font-weight:600; cursor:pointer; list-style:none; }
+.partner-details > summary::-webkit-details-marker { display:none; }
+.partner-details > summary:hover { color:#fff; }
+.partner-details > summary:focus-visible { outline:2px solid var(--gold-light); outline-offset:5px; border-radius:4px; }
+.partner-chevron { flex:none; width:9px; height:9px; margin-right:4px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); transition:transform .2s ease; }
+.partner-details[open] .partner-chevron { transform:rotate(225deg); }
+.partner-details > .bbraun-copy { padding-top:8px; }
+@media (prefers-reduced-motion:reduce) { .partner-chevron { transition:none; } }
