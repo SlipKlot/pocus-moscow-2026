@@ -429,3 +429,20 @@ body.modal-open { overflow: hidden; }
 /* Keep the same spacing when sponsor cards are reordered. */
 .partners-section > h2 + .bbraun-card { margin-top:44px; }
 .bbraun-card + .akus-card { margin-top:22px; }
+
+/* Strategic partners: logo first, description underneath. */
+.supporter-mederen { background:#000; padding:12px 14px; }
+.supporter-mederen img { display:block; width:150px; height:auto; }
+.strategic-partners-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:44px; }
+.strategic-partners-grid .strategic-card { display:flex; flex-direction:column; gap:24px; margin:0; padding:clamp(24px,3vw,40px); min-width:0; }
+.strategic-card .bbraun-logo-panel { width:100%; max-width:none; height:150px; display:flex; align-items:center; justify-content:center; }
+.strategic-card .bbraun-logo-panel img { width:100%; max-width:360px; max-height:118px; object-fit:contain; }
+.strategic-card .mederen-logo-panel { background:#000; }
+.mederen-copy > p + p { margin-top:18px; }
+.mederen-copy ul { color:#c4cedb; line-height:1.75; margin:16px 0 20px; padding-left:22px; }
+.mederen-copy li + li { margin-top:6px; }
+.mederen-copy li::marker { color:var(--gold-light); }
+.strategic-partners-grid + .akus-card { margin-top:22px; }
+@media (max-width:800px) {
+  .strategic-partners-grid { grid-template-columns:1fr; }
+}
