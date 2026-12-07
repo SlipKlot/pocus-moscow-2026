@@ -446,3 +446,10 @@ body.modal-open { overflow: hidden; }
 @media (max-width:800px) {
   .strategic-partners-grid { grid-template-columns:1fr; }
 }
+
+/* SonoScape closes both partner lists. */
+.supporter-sonoscape { padding:5px 10px; }
+.supporter-sonoscape img { display:block; width:150px; height:auto; }
+.sonoscape-card h3 { margin-top:24px; }
+.sonoscape-card .icr-copy { align-self:center; }
+.sonoscape-card .bbraun-logo-panel { max-width:360px; }
