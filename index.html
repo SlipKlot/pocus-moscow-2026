@@ -124,6 +124,11 @@
 .albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;margin:32px 0}
 .albums button,#viewer button{cursor:pointer;padding:0;border:none;background:#101a2a}
 .albums button{position:relative;width:100%;overflow:hidden;border-radius:18px;display:block;aspect-ratio:1.55}
+.albums .course-cover{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:100%;gap:2px}
+.albums .course-cover img{min-width:0;object-position:center 30%}
+#course-photos{scroll-margin-top:110px;margin-top:48px}
+#course-photos>p{line-height:1.55;color:#c2cdde}
+#course-photos h3,#conference-photos{font-size:clamp(22px,3vw,34px);margin:28px 0 12px}
 .albums img{width:100%;height:100%;object-fit:cover;display:block}
 .albums button span{position:absolute;bottom:0;left:0;width:100%;padding:20% 5% 5%;background:linear-gradient(transparent,#020812ed);text-align:left;font-size:clamp(21px,2.5vw,36px);font-weight:700;color:white}
 .albums button:hover span{color:var(--gold-light)}
@@ -137,15 +142,26 @@
 html:has(#viewer[open]){overflow:hidden}
 </style>
 <section class="shell" id="gallery" aria-labelledby="gallery-title">
-<p class="eyebrow"><span></span>Конференция · 11 декабря 2026</p>
+<p class="eyebrow"><span></span>Москва · 11–13 декабря 2026</p>
 <h2 id="gallery-title">Фото<em>галерея</em></h2>
+<h3 id="conference-photos">Конференция · 11 декабря</h3>
 <div class="albums">
 <article><button type="button" data-photos="assets/gallery/pic1_153.webp assets/gallery/pic1_68.webp assets/gallery/pic1_187.webp assets/gallery/pic1_204.webp assets/gallery/pic1_306.webp assets/gallery/pic1_136.webp assets/gallery/pic1_0.webp assets/gallery/pic1_102.webp" aria-haspopup="dialog"><img loading="lazy" src="assets/gallery/pic1_153.webp" alt=""><span>Фото с конференции &nbsp;→</span></button>
 <a href="https://disk.yandex.ru/d/JIaUpG_w02naFA" target="_blank" rel="noopener noreferrer">Все 523 фотографии на Яндекс Диске ↗</a></article>
 <article><button type="button" data-photos="assets/gallery/pic0_16.webp assets/gallery/pic0_24.webp assets/gallery/pic0_80.webp assets/gallery/pic0_32.webp assets/gallery/pic0_40.webp assets/gallery/pic0_64.webp assets/gallery/pic0_0.webp assets/gallery/pic0_56.webp" aria-haspopup="dialog"><img loading="lazy" src="assets/gallery/pic0_16.webp" alt=""><span>Портреты &nbsp;→</span></button>
 <a href="https://disk.yandex.ru/d/5DOvDh4xSKNxKQ" target="_blank" rel="noopener noreferrer">Все 88 фотографий на Яндекс Диске ↗</a></article>
 </div>
-<a href="#cadaver-course">Кадавер-курс · 12–13 декабря 2026 · О курсе ↓</a>
+<div id="course-photos"><h3>Кадавер-курс · 12–13 декабря</h3>
+<p>На сайте — избранные кадры. В полных альбомах на Яндекс Диске могут быть фотографии работы с анатомическим материалом.</p>
+<div class="albums"><article>
+<button type="button" class="course-cover" data-photos="assets/gallery/day12-324.webp assets/gallery/day12-486.webp assets/gallery/day12-351.webp assets/gallery/day12-54.webp assets/gallery/day12-270.webp assets/gallery/day12-459.webp assets/gallery/day12-567.webp assets/gallery/day12-108.webp" aria-haspopup="dialog"><img loading="lazy" src="assets/gallery/day12-324.webp" alt=""><img loading="lazy" src="assets/gallery/day12-486.webp" alt=""><img loading="lazy" src="assets/gallery/day12-351.webp" alt=""><span>12 декабря · День 1 &nbsp;→</span></button>
+<a href="https://disk.yandex.ru/d/3i2iTgRZ_ZcOgQ" target="_blank" rel="noopener noreferrer">Все 585 фотографий на Яндекс Диске ↗</a>
+</article>
+<article>
+<button type="button" class="course-cover" data-photos="assets/gallery/day13-516.webp assets/gallery/day13-1430.webp assets/gallery/day13-688.webp assets/gallery/day13-946.webp assets/gallery/day13-0.webp assets/gallery/day13-860.webp assets/gallery/day13-344.webp assets/gallery/day13-1640.webp" aria-haspopup="dialog"><img loading="lazy" src="assets/gallery/day13-516.webp" alt=""><img loading="lazy" src="assets/gallery/day13-1430.webp" alt=""><img loading="lazy" src="assets/gallery/day13-688.webp" alt=""><span>13 декабря · День 2 &nbsp;→</span></button>
+<a href="https://disk.yandex.ru/d/dcqr8cVLYcUSPw" target="_blank" rel="noopener noreferrer">Все 2 368 фотографий на Яндекс Диске ↗</a>
+</article></div></div>
+<a href="#cadaver-course">О кадавер-курсе ↓</a>
 <dialog id="viewer" aria-label="Просмотр фотографий">
 <div><strong aria-live="polite"></strong><button type="button" aria-label="Закрыть">×</button></div>
 <img alt="">
@@ -389,7 +405,7 @@ html:has(#viewer[open]){overflow:hidden}
             <li>6 учебных станций</li>
             <li>Работа на биоматериале</li>
           </ul>
-<p class="course-source"><strong>Кадавер-курс завершён.</strong> Спасибо преподавателям и участникам!</p>
+<p class="course-source"><strong>Кадавер-курс завершён.</strong> Спасибо преподавателям и участникам! <a href="#course-photos" style="text-decoration:underline">Фото с курса ↑</a></p>
         </div>
         <div class="course-arrow" aria-hidden="true">↗</div>
         <a class="button button-primary course-register" href="https://novonexus.ru/dissection/92158/" target="_blank" rel="noopener noreferrer">Посмотреть программу курса <span>↗</span></a>
