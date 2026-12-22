@@ -181,6 +181,9 @@ function notice(t){let msg=$('#msg');(document.fullscreenElement||document.body)
 const stamp=()=>new Date().toLocaleDateString('ru-RU'),stampLine=()=>'План от 17.11.2026   ·   Сформировано '+stamp()+'   ·   pocus.moscow';
 const mm=Array.from({length:12},(_,i)=>i+1),cell=(i,m)=>group(i).filter(r=>r.m===m).map(range).join(', '),totals=()=>mm.map(m=>chosen.filter(x=>x.m===m).length);
 function saveFile(blob,ext){
+ if(parent!==self && location.search==='?embed=2' && document.referrer.startsWith('https://pocus.moscow/')){
+ parent.postMessage({kind:'pocus27file',blob,ext,count:chosen.length},'https://pocus.moscow');return
+ }
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='POCUS_2027_'+chosen.length+'_'+(month||'plan')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{if(!chosen.length)return;b.disabled=true;try{if(b.dataset.out==='pdf')await pdf();else await xlsx()}catch(e){console.error(e);notice('Не удалось создать файл. Откройте HTML в браузере и повторите.')}finally{b.disabled=false}});
